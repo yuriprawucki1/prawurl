@@ -64,7 +64,7 @@ npm run test:visual
 
 ## Regression checks
 
-Use Node.js 24 LTS or Node.js 26+. Vitest 5 does not support Node.js 25. The dependency versions checked on 2026-10-02 are recorded in
+Use Node.js 24 LTS or Node.js 26+. Vitest 5 does not support Node.js 25. The dependency versions checked on 2026-12-16 are recorded in
 `.specs/features/dependency-refresh/versions.json`; the lockfile pins the complete installed tree.
 
 ```bash
