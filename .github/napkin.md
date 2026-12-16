@@ -14,6 +14,8 @@
 
 ## Padrões que funcionam
 
+- Não tratar o bump do Dependabot de Vite 8.3.2 para 8.3.4 como correção do CVE-2026-140097: a faixa 8.3.0–8.3.6 continua vulnerável. A correção exige Vite >= 8.3.7 com rolldown corrigido (1.1.7, 1.2.18, 1.3.1 ou posterior).
+- O achado `sharp` < 0.35.5 entra pelo Wrangler/Miniflare. Corrigir atualizando o Wrangler para uma versão que dependa de sharp >= 0.35.5, sem baixar `npm audit --audit-level=low`.
 - Separar a UI em módulos pequenos quando `presentation/app.tsx` começa a concentrar roteamento, shell e views.
 - Centralizar origens e nomes de ambiente em uma camada única para remover hardcodes espalhados.
 - Para staging de Workers, `workers.dev` pode servir como fallback temporário de diagnóstico antes do hostname customizado terminar de provisionar.

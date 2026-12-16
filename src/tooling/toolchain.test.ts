@@ -18,6 +18,7 @@ describe("toolchain obligations", () => {
     expect(workflow).toMatch(/validate:[\s\S]*uses: \.\/\.github\/workflows\/validate\.yml/);
     expect(workflow).toMatch(/deploy:[\s\S]*needs: validate/);
     expect(workflow).toContain("Baixar frontend aprovado na validação");
+    expect(workflow).toMatch(/actions\/download-artifact@[a-f0-9]{40} # v8\.0\.2/);
     const commands = ["npm ci", "npm run lint", "npm run build", "npm test", "npm run build:workers", "npm run test:visual", "npm run test:e2e"];
     let previous = -1;
     for (const command of commands) {
@@ -25,8 +26,9 @@ describe("toolchain obligations", () => {
       expect(offset, command).toBeGreaterThan(previous);
       previous = offset;
     }
-    expect(validation).toMatch(/actions\/checkout@[a-f0-9]{40} # v4/);
-    expect(validation).toMatch(/actions\/setup-node@[a-f0-9]{40} # v4/);
+    expect(validation).toMatch(/actions\/checkout@[a-f0-9]{40} # v7\.0\.1/);
+    expect(validation).toMatch(/actions\/setup-node@[a-f0-9]{40} # v7\.2\.0/);
+    expect(validation).toMatch(/actions\/upload-artifact@[a-f0-9]{40} # v7\.0\.2/);
     expect(validation).toContain("playwright install --with-deps chromium");
     expect(validation).toContain("run: xvfb-run -a npm run test:visual");
     expect(validation).toContain("run: xvfb-run -a npm run test:e2e");
